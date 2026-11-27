@@ -52,7 +52,11 @@ li+li{margin-top:.45rem}
 .portrait{position:relative;min-width:0}
 .portrait img{aspect-ratio:1;object-fit:cover;object-position:center top;border-radius:30px;background:#aeb9de}
 .trail{position:absolute;inset-block:-56px 0;right:calc((100% - 100cqw)/2);width:calc((100cqw - 100%)/2 + 44px);color:var(--gold);pointer-events:none}
-.trail .paw{position:absolute;right:var(--from-edge,5px);bottom:var(--rise,5px);width:clamp(20px,2.4vw,33px);height:auto;aspect-ratio:28/26;filter:drop-shadow(0 2px 2px #202650b0);rotate:var(--angle,-28deg);animation:stamp .42s var(--delay,.15s) both}
+.trail .paw{position:absolute;right:var(--from-edge,5px);bottom:var(--rise,5px);width:clamp(20px,2.4vw,33px);height:auto;aspect-ratio:28/26;filter:drop-shadow(0 2px 2px #202650b0);rotate:var(--angle,-28deg)}
+@media(prefers-reduced-motion:no-preference){
+.trail.is-waiting .paw{opacity:0}
+.trail.is-playing .paw{animation:stamp .42s var(--delay,.15s) both}
+}
 .trail .paw i{width:21%;height:31%;top:27%}
 .trail .paw i:nth-child(2){left:25%;top:4%}
 .trail .paw i:nth-child(3){left:54%;top:4%}
